@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.wrangler/
+freebuff-sites-build/
+*.log
+.env
+.env.local
