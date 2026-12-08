@@ -16,7 +16,7 @@ export function Home() {
   useTitle()
   const stock = useStock()
   const next = useRef<HTMLDivElement>(null)
-  const best = ['smeraldo', 'gelsi-neri', 'pesto-rosso', 'arance-a-fette'].map((s) => products.find((p) => p.slug === s)!)
+  const best = ['nature', 'fraise', 'vanille', 'miel'].map((s) => products.find((p) => p.slug === s)!)
   return (
     <>
       <HeroCarousel onScroll={() => next.current?.scrollIntoView({ behavior: 'smooth' })} />

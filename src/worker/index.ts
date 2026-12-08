@@ -24,9 +24,9 @@ const str = (b: Body, key: string, max = 200) => (typeof b[key] === 'string' ? (
 
 // Seed stock levels per product. 0 = sold out, below 6 = "only N left".
 const STOCK: Record<string, number> = Object.fromEntries(products.map((p) => [p.slug, 40]))
-STOCK['sanguinelle'] = 4
-STOCK['caponata'] = 0
-STOCK['gelsi-neri'] = 5
+STOCK['fraise'] = 4
+STOCK['coco'] = 0
+STOCK['myrtille'] = 5
 
 app.get('/api/health', (c) => c.json({ ok: true }))
 

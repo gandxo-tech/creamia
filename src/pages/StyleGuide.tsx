@@ -274,8 +274,8 @@ export function StyleGuide() {
       <Block id="cards" title="Cards and tiles">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <ProductCard product={products[0]} />
-          <ProductCard product={products[1]} stock={{ status: 'ready', stock: { 'gelsi-neri': 4 } }} />
-          <ProductCard product={products[6]} stock={{ status: 'ready', stock: { caponata: 0 } }} />
+          <ProductCard product={products[1]} stock={{ status: 'ready', stock: { 'fraise': 4 } }} />
+          <ProductCard product={products[6]} stock={{ status: 'ready', stock: { coco: 0 } }} />
           <RecipeCard recipe={recipes[0]} />
         </div>
         <div className="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-6">
