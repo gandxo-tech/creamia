@@ -3,6 +3,7 @@ import { useId } from 'react'
 import { brand } from '../content'
 import { cx } from '../lib/cx'
 
+/** The Creamia emblem: a yogurt pot under two leaves. */
 export function Emblem({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden className={className}>

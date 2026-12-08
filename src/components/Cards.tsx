@@ -80,27 +80,3 @@ export function ProductCard({ product, stock }: { product: Product; stock?: Stoc
     </article>
   )
 }
-
-export function RecipeCard({ recipe, className }: { recipe: Recipe; className?: string }) {
-  return (
-    <article className={cx('group relative flex flex-col', className)}>
-      <div className="overflow-hidden rounded-[999px_999px_22px_22px]">
-        <img src={img(recipe.image)} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-      </div>
-      <div className="mt-4 flex items-center gap-4 text-[13px] font-semibold text-flame-text">
-        <span>{recipe.course}</span>
-        <span className="flex items-center gap-1">
-          <Clock className="size-3.5" aria-hidden /> {recipe.minutes} min
-        </span>
-        <span className="flex items-center gap-1">
-          <Users className="size-3.5" aria-hidden /> Serves {recipe.serves}
-        </span>
-      </div>
-      <h3 className="mt-2 font-serif text-[24px] leading-tight text-wine">
-        <Link to={`/recipes/${recipe.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none [&:focus-visible]:after:rounded-card [&:focus-visible]:after:outline-2 [&:focus-visible]:after:outline-offset-4 [&:focus-visible]:after:outline-flame-ink">
-          {recipe.title}
-        </Link>
-      </h3>
-    </article>
-  )
-}
