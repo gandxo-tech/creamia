@@ -1,3 +1,4 @@
+// Mirrors the @theme tokens in styles.css for the style guide.
 export const colors = [
   { name: 'cream', hex: '#f6ece2', use: 'Page background' },
   { name: 'cream-2', hex: '#efe0d1', use: 'Alternate bands, quiet fills' },

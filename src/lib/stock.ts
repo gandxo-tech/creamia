@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+// Live stock from the Worker (GET /api/stock). Loading, error and ready are
+// all real states the pages render.
 export type StockState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; stock: Record<string, number> }
 
 let cache: Promise<Record<string, number>> | null = null

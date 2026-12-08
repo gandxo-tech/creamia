@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 
+/** useState that survives reloads. Bad or missing data falls back to `initial`. */
 export function usePersistent<T>(key: string, initial: T, validate?: (value: unknown) => value is T) {
   const [value, setValue] = useState<T>(() => {
     try {

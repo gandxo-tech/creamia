@@ -1,8 +1,12 @@
 import { bag, products, type Product, type Size } from '../content'
 
+// Shared by the page and the Worker, so the totals the customer sees are the
+// totals the server checks. Prices are in euro; currency only changes display.
+
 export type Line = { slug: string; size: string; qty: number }
 export const MAX_QTY = 12
 
+/** Promo codes the Worker accepts. Replace with your commerce backend. */
 export const PROMOS: Record<string, { percent: number; label: string }> = {
   CREAMIA10: { percent: 10, label: '10% off your order' },
   BENVENUTO: { percent: 15, label: '15% off your first order' },
