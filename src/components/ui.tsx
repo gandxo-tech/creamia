@@ -4,6 +4,10 @@ import { Link } from 'react-router'
 
 import { cx } from '../lib/cx'
 
+// Design-system primitives. Every page builds from these; the style guide
+// renders each variant and state. `data-force="hover|pressed|focus"` pins a
+// state for the style guide.
+
 export type ButtonVariant = 'solid' | 'wine' | 'outline' | 'light' | 'cream' | 'ghost'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
@@ -61,6 +65,7 @@ export function Button(props: AsButton | AsLink) {
   )
 }
 
+/** Round icon button: the bag button, currency pills, close buttons. */
 export const IconButton = forwardRef<
   HTMLButtonElement,
   ButtonHTMLAttributes<HTMLButtonElement> & { label: string; tone?: 'flame' | 'outline' | 'cream' | 'dark'; force?: string; size?: 'sm' | 'md' }
@@ -90,6 +95,7 @@ export const IconButton = forwardRef<
   )
 })
 
+/** Filter chip / segmented choice. */
 export function Chip({ active, children, className, force, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { active?: boolean; force?: string }) {
   return (
     <button
@@ -209,6 +215,7 @@ export function QtyStepper({ value, onChange, min = 1, max = 12, label, size = '
   )
 }
 
+/** Radio card, used for sizes and delivery options. */
 export function OptionCard({ name, value, checked, onChange, title, detail, disabled }: { name: string; value: string; checked: boolean; onChange: (v: string) => void; title: string; detail?: ReactNode; disabled?: boolean }) {
   return (
     <label
@@ -254,6 +261,7 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'error' | 
   )
 }
 
+/** A small leafy sprig, the brand's ornament. */
 export function Sprig({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" aria-hidden className={className} fill="none">
@@ -269,6 +277,7 @@ export function Container({ children, className }: { children: ReactNode; classN
   return <div className={cx('mx-auto w-full max-w-[1440px] px-4 md:px-[34px]', className)}>{children}</div>
 }
 
+/** Small "back to" link with a leading arrow. */
 export function Crumb({ to, children }: { to: string; children: ReactNode }) {
   return (
     <Link to={to} className="inline-flex min-h-10 items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-flame-text hover:text-wine">
