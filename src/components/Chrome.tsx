@@ -37,19 +37,6 @@ export function CurrencySwitch({ dark }: { dark?: boolean }) {
   )
 }
 
-function BagButton() {
-  const { summary, setBagOpen } = useStore()
-  return (
-    <IconButton label={`Open bag, ${summary.count} ${summary.count === 1 ? 'item' : 'items'}`} onClick={() => setBagOpen(true)}>
-      {summary.count > 0 ? (
-        <span className="text-[12px] font-bold tabular-nums">{summary.count}</span>
-      ) : (
-        <span aria-hidden className="size-1.5 rounded-full bg-white" />
-      )}
-    </IconButton>
-  )
-}
-
 export function Header({ overlay }: { overlay?: boolean }) {
   const { setMenuOpen, menuOpen } = useStore()
   return (
@@ -67,6 +54,19 @@ export function Header({ overlay }: { overlay?: boolean }) {
         </div>
       </div>
     </header>
+  )
+}
+
+function BagButton() {
+  const { summary, setBagOpen } = useStore()
+  return (
+    <IconButton label={`Open bag, ${summary.count} ${summary.count === 1 ? 'item' : 'items'}`} onClick={() => setBagOpen(true)}>
+      {summary.count > 0 ? (
+        <span className="text-[12px] font-bold tabular-nums">{summary.count}</span>
+      ) : (
+        <span aria-hidden className="size-1.5 rounded-full bg-white" />
+      )}
+    </IconButton>
   )
 }
 
@@ -240,7 +240,7 @@ export function Toaster() {
 
 export function Newsletter() {
   const [email, setEmail] = useState('')
-  const [state, setState] = useState<{ s: 'idle' | 'loading' | 'done' } | { s: 'error'; msg: string }>({ s: 'idle' })
+  const [state, setState] = useState<{ s: 'idle' | 'loading' } | { s: 'error'; msg: string }>({ s: 'idle' })
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setState({ s: 'loading' })
