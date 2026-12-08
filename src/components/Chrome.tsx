@@ -37,6 +37,19 @@ export function CurrencySwitch({ dark }: { dark?: boolean }) {
   )
 }
 
+function BagButton() {
+  const { summary, setBagOpen } = useStore()
+  return (
+    <IconButton label={`Open bag, ${summary.count} ${summary.count === 1 ? 'item' : 'items'}`} onClick={() => setBagOpen(true)}>
+      {summary.count > 0 ? (
+        <span className="text-[12px] font-bold tabular-nums">{summary.count}</span>
+      ) : (
+        <span aria-hidden className="size-1.5 rounded-full bg-white" />
+      )}
+    </IconButton>
+  )
+}
+
 export function Header({ overlay }: { overlay?: boolean }) {
   const { setMenuOpen, menuOpen } = useStore()
   return (
@@ -54,19 +67,6 @@ export function Header({ overlay }: { overlay?: boolean }) {
         </div>
       </div>
     </header>
-  )
-}
-
-function BagButton() {
-  const { summary, setBagOpen } = useStore()
-  return (
-    <IconButton label={`Open bag, ${summary.count} ${summary.count === 1 ? 'item' : 'items'}`} onClick={() => setBagOpen(true)}>
-      {summary.count > 0 ? (
-        <span className="text-[12px] font-bold tabular-nums">{summary.count}</span>
-      ) : (
-        <span aria-hidden className="size-1.5 rounded-full bg-white" />
-      )}
-    </IconButton>
   )
 }
 
@@ -126,7 +126,6 @@ export function MenuOverlay() {
 
 export function BagDrawer() {
   const { bagOpen, setBagOpen, summary, setQty, remove, format } = useStore()
-  const ref = useFocusTrap<HTMLDivElement>(bagOpen, () => setBagOpen(false))
   const left = bagCopy.freeOver - (summary.subtotal - summary.discount)
   return (
     <AnimatePresence>
@@ -240,7 +239,7 @@ export function Toaster() {
 
 export function Newsletter() {
   const [email, setEmail] = useState('')
-  const [state, setState] = useState<{ s: 'idle' | 'loading' } | { s: 'error'; msg: string }>({ s: 'idle' })
+  const [state, setState] = useState<{ s: 'idle' | 'loading' | 'done' } | { s: 'error'; msg: string }>({ s: 'idle' })
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setState({ s: 'loading' })
@@ -299,7 +298,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {footer.columns.map((col) => (
               <div key={col.title}>
-                <h3 className="text-[12px] font-bold uppercase tracking-[0.2em] text-on-dark-muted">{col.title}</h3>
+                <h3 className="text-[13px] font-bold uppercase tracking-[0.2em] text-on-dark-muted">{col.title}</h3>
                 <ul className="mt-4 flex flex-col gap-1">
                   {col.links.map((l) => (
                     <li key={l.label}>

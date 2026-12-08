@@ -40,6 +40,10 @@ export function Logo({ className, dark, compact }: { className?: string; dark?: 
   )
 }
 
+/**
+ * Text set on a circle, the hero's ring. `rotate` turns the whole ring so the
+ * carousel can spin it between products.
+ */
 export function CurvedText({ text, radius = 440, size = 96, rotate = 0, className }: { text: string; radius?: number; size?: number; rotate?: number; className?: string }) {
   const id = useId().replace(/:/g, '')
   const d = radius * 2 + size * 2
@@ -60,6 +64,7 @@ export function CurvedText({ text, radius = 440, size = 96, rotate = 0, classNam
   )
 }
 
+/** The maroon hillside behind the hero jars. */
 export function Hill({ className, height }: { className?: string; height?: number }) {
   return (
     <svg viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden className={className} style={{ height }}>

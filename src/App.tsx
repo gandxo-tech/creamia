@@ -12,6 +12,7 @@ import { ProductPage } from './pages/Product'
 import { RecipePage, Recipes } from './pages/Recipes'
 import { Shop } from './pages/Shop'
 
+// The style guide is split out of the main bundle.
 const StyleGuide = lazy(() => import('./pages/StyleGuide').then((m) => ({ default: m.StyleGuide })))
 
 function ScrollToTop() {

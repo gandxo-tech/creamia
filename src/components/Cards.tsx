@@ -66,7 +66,7 @@ export function ProductCard({ product, stock }: { product: Product; stock?: Stoc
           className="!absolute bottom-4 right-4 z-10 shadow-pill"
           onClick={() => {
             add(product, from.id)
-            toast(`${product.name} added to bag`, 'success')
+            toast(`${product.name} added to your bag`, 'success')
           }}
         >
           <Plus className="size-5" aria-hidden />
