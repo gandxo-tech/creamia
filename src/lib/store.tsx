@@ -4,6 +4,9 @@ import { currencies, type Currency, type Product } from '../content'
 import { usePersistent } from './persist'
 import { MAX_QTY, totals, type Line } from './pricing'
 
+// Bag, currency, orders, overlays and toasts. Bag, currency, delivery choice,
+// promo and order history persist in localStorage.
+
 export interface Order {
   reference: string
   createdAt: string
