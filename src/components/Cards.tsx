@@ -7,6 +7,11 @@ import { useStore } from '../lib/store'
 import type { StockState } from '../lib/stock'
 import { Badge, IconButton } from './ui'
 
+/**
+ * A product cut-out. Jars get their name printed on the label in CSS, so the
+ * imagery stays wordless and the owner can rename products freely. Size it
+ * with a height (or width for crates) on `className`.
+ */
 export function Jar({ product, className, eager, alt, speak }: { product: Product; className?: string; eager?: boolean; alt?: string; speak?: boolean }) {
   return (
     <span className={cx('relative block [container-type:size]', className)} style={{ aspectRatio: product.aspect }}>
@@ -25,6 +30,7 @@ export function Jar({ product, className, eager, alt, speak }: { product: Produc
   )
 }
 
+/** A jar standing on its label-coloured tile. */
 export function JarTile({ product, className, tilt = 0, eager }: { product: Product; className?: string; tilt?: number; eager?: boolean }) {
   const box = product.category === 'Specialty'
   return (
@@ -60,7 +66,7 @@ export function ProductCard({ product, stock }: { product: Product; stock?: Stoc
           className="!absolute bottom-4 right-4 z-10 shadow-pill"
           onClick={() => {
             add(product, from.id)
-            toast(`${product.name} added to your bag`, 'success')
+            toast(`${product.name} added to bag`, 'success')
           }}
         >
           <Plus className="size-5" aria-hidden />
@@ -77,6 +83,30 @@ export function ProductCard({ product, stock }: { product: Product; stock?: Stoc
         </div>
         <p className="pt-1 text-[15px] font-semibold tabular-nums text-wine">{format(from.price)}</p>
       </div>
+    </article>
+  )
+}
+
+export function RecipeCard({ recipe, className }: { recipe: Recipe; className?: string }) {
+  return (
+    <article className={cx('group relative flex flex-col', className)}>
+      <div className="overflow-hidden rounded-[999px_999px_22px_22px]">
+        <img src={img(recipe.image)} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+      </div>
+      <div className="mt-4 flex items-center gap-4 text-[13px] font-semibold text-flame-text">
+        <span>{recipe.course}</span>
+        <span className="flex items-center gap-1">
+          <Clock className="size-3.5" aria-hidden /> {recipe.minutes} min
+        </span>
+        <span className="flex items-center gap-1">
+          <Users className="size-3.5" aria-hidden /> Serves {recipe.serves}
+        </span>
+      </div>
+      <h3 className="mt-2 font-serif text-[24px] leading-tight text-wine">
+        <Link to={`/recipes/${recipe.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none [&:focus-visible]:after:rounded-card [&:focus-visible]:after:outline-2 [&:focus-visible]:after:outline-offset-4 [&:focus-visible]:after:outline-flame-ink">
+          {recipe.title}
+        </Link>
+      </h3>
     </article>
   )
 }
